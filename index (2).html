@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Cautivo - INVITADOS_TTECH</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d3d3d3;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #e8e8e8;
+            padding: 24px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: normal;
+        }
+
+        .container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 16px;
+        }
+
+        .login-box {
+            background-color: #e8e8e8;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 32px;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px 16px;
+            border: 1px solid #999;
+            border-radius: 4px;
+            background-color: white;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #60c5f1;
+            box-shadow: 0 0 0 2px rgba(96, 197, 241, 0.2);
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 32px;
+        }
+
+        .login-btn {
+            padding: 10px 32px;
+            background-color: white;
+            border: 1px solid #999;
+            border-radius: 4px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .login-btn:hover {
+            background-color: #f5f5f5;
+        }
+
+        .login-btn:active {
+            background-color: #e0e0e0;
+        }
+
+        .success-screen {
+            display: none;
+            min-height: 100vh;
+            background-color: #d3d3d3;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-box {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 32px;
+            text-align: center;
+            max-width: 400px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 16px;
+            color: #22c55e;
+        }
+
+        .success-box h2 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 16px;
+        }
+
+        .success-box p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .show {
+            display: flex !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen">
+        <div class="header">
+            <svg width="96" height="96" viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="cloudGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#60c5f1;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#1e90ff;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                <path d="M75,45 C75,35 67,27 57,27 C55,27 53,27.5 51,28 C48,20 40,14 31,14 C19,14 9,24 9,36 C9,37 9,38 9.2,39 C4,41 0,46 0,52 C0,60 6,66 14,66 L73,66 C83,66 91,58 91,48 C91,38 83,30 73,30 C73,30 75,35 75,45 Z" 
+                      fill="url(#cloudGradient)" 
+                      transform="translate(5, 15) scale(0.9)" />
+                <rect x="38" y="45" width="6" height="6" fill="white" rx="1" />
+                <rect x="46" y="45" width="6" height="6" fill="white" rx="1" />
+                <rect x="54" y="45" width="6" height="6" fill="white" rx="1" />
+                <rect x="38" y="53" width="6" height="6" fill="white" rx="1" />
+                <rect x="46" y="53" width="6" height="6" fill="white" rx="1" />
+                <rect x="54" y="53" width="6" height="6" fill="white" rx="1" />
+                <rect x="38" y="61" width="6" height="6" fill="white" rx="1" />
+                <rect x="46" y="61" width="6" height="6" fill="white" rx="1" />
+                <rect x="54" y="61" width="6" height="6" fill="white" rx="1" />
+            </svg>
+            <h1>Welcome to INVITADOS_TTECH</h1>
+        </div>
+
+        <div class="container">
+            <div class="login-box">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password">
+                </div>
+
+                <div class="button-container">
+                    <button class="login-btn" onclick="handleLogin()">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla de Éxito -->
+    <div id="successScreen" class="success-screen">
+        <div class="success-box">
+            <svg class="success-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+            <h2>¡Conectado exitosamente!</h2>
+            <p>Ya tienes acceso a Internet</p>
+        </div>
+    </div>
+
+    <script>
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username && password) {
+                // Ocultar pantalla de login
+                document.getElementById('loginScreen').classList.add('hidden');
+                // Mostrar pantalla de éxito
+                document.getElementById('successScreen').classList.add('show');
+
+                // Aquí puedes agregar la lógica para enviar los datos al servidor
+                // fetch('/authenticate', { method: 'POST', body: JSON.stringify({username, password}) })
+            } else {
+                alert('Por favor ingresa usuario y contraseña');
+            }
+        }
+
+        // Permitir login con Enter
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
+    </script>
+</body>
+</html>
